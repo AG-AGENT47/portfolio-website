@@ -94,7 +94,7 @@ function getDevFallback(): PortfolioData {
       now_location: 'Madison, WI',
       now_reading: 'Designing Data-Intensive Apps',
       now_building: 'IVF-PQ kernel v0.3',
-      now_shooting: 'Fuji X-T4 · Pentax K1000',
+      now_shooting: 'Canon R6 · 45mm f/1.2',
       portrait_caption: "portrait — 35mm, Madison '26",
     },
     experience: [

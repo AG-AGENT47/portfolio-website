@@ -12,16 +12,19 @@ const CATEGORY_LABELS: Record<Project['category'], string> = {
 };
 
 // A live_url beginning with "#" points at a section of this same page (e.g. the
-// chat demo) — render it as an in-page link, not a new tab.
+// chat demo) — render it as an in-page link, not a new tab. A Google Drive or
+// .pdf link is a write-up, not a running app, so it gets a "paper" label.
 function LiveLink({ url, className }: { url: string; className?: string }) {
   const inPage = url.startsWith('#');
+  const isPaper = /^https:\/\/drive\.google\.com\//.test(url) || /\.pdf($|[?#])/i.test(url);
+  const label = inPage ? 'try it below →' : isPaper ? 'read the paper →' : 'live demo →';
   return (
     <a
       href={url}
       className={className}
       {...(inPage ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
     >
-      {inPage ? 'try it below →' : 'live demo →'}
+      {label}
     </a>
   );
 }
